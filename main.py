@@ -7,6 +7,7 @@ Usage:
   python main.py --mode setup      # Extract data from IPL.csv and engineer features
   python main.py --mode train      # Train all models
   python main.py --mode predict    # Predict 2026 winner
+    python main.py --mode fixtures   # Predict each 2026 fixture from ipl-2026-UTC.csv
   python main.py --mode all        # Run full pipeline end-to-end
   python main.py --mode visualize  # Generate charts (needs predict to run first)
 """
@@ -89,6 +90,18 @@ def mode_predict():
     return rankings
 
 
+def mode_fixtures():
+    logger.info("=== FIXTURES: Generating match-by-match predictions ===")
+    t0 = time.time()
+
+    from src.prediction.match_predictor import predict_schedule_from_csv
+
+    predictions = predict_schedule_from_csv()
+
+    logger.info(f"Fixture predictions complete in {time.time()-t0:.1f}s")
+    return predictions
+
+
 def mode_visualize():
     logger.info("=== VISUALIZE: Generating charts ===")
     from src.prediction.visualize import generate_all_charts
@@ -114,7 +127,7 @@ def parse_args():
     )
     parser.add_argument(
         "--mode",
-        choices=["setup", "train", "predict", "visualize", "all"],
+        choices=["setup", "train", "predict", "fixtures", "visualize", "all"],
         default="all",
         help="Pipeline mode to run (default: all)",
     )
@@ -131,6 +144,8 @@ if __name__ == "__main__":
         mode_train()
     elif args.mode == "predict":
         mode_predict()
+    elif args.mode == "fixtures":
+        mode_fixtures()
     elif args.mode == "visualize":
         mode_visualize()
     elif args.mode == "all":

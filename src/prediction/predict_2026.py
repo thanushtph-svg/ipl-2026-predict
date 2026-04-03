@@ -90,17 +90,19 @@ PREDICTION_VENUES = [
 ]
 
 
-def build_matchup_features(team1: str, team2: str, df: pd.DataFrame) -> pd.DataFrame:
+def build_matchup_features(team1: str, team2: str, df: pd.DataFrame,
+                           venues: list[str] | None = None) -> pd.DataFrame:
     """
     Build feature rows for a hypothetical team1 vs team2 matchup in 2026.
     Averages over toss outcomes, toss decisions, and multiple venues.
     """
     overall_rates = get_all_time_win_rates(df)
+    venue_pool = venues if venues is not None else PREDICTION_VENUES
 
     features_list = []
     for toss_t1 in [1, 0]:
         for toss_bat in [1, 0]:
-            for venue in PREDICTION_VENUES:
+            for venue in venue_pool:
                 t1_alltime = overall_rates.get(team1, 0.5)
                 t2_alltime = overall_rates.get(team2, 0.5)
 

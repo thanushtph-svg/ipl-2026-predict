@@ -105,6 +105,7 @@ pip install -r requirements.txt
 python main.py --mode setup
 python main.py --mode train
 python main.py --mode predict
+python main.py --mode fixtures
 python main.py --mode visualize
 ```
 
@@ -117,6 +118,15 @@ python main.py --mode all
 ## Generate Match-by-Match Predictions (2026 schedule)
 
 Input file must exist at `ipl-2026-UTC.csv`.
+For matches already played, fill the `Result` column with the winner team name
+(for example: `Royal Challengers Bengaluru`). Completed matches will use actual
+results; unplayed matches will use model predictions.
+
+Run:
+
+```bash
+python main.py --mode fixtures
+```
 
 Output file:
 - `outputs/results/ipl_2026_match_predictions.csv`
